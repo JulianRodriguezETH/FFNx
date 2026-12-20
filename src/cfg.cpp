@@ -126,6 +126,7 @@ std::string save_path;
 bool enable_devtools;
 long devtools_hotkey;
 double speedhack_step;
+double speedhack_max_present_fps;
 double speedhack_max;
 double speedhack_min;
 bool enable_animated_textures;
@@ -314,6 +315,7 @@ void read_cfg()
     enable_devtools = config["enable_devtools"].value_or(false);
     devtools_hotkey = config["devtools_hotkey"].value_or(VK_F12);
     speedhack_step = config["speedhack_step"].value_or(0.5);
+    speedhack_max_present_fps = config["speedhack_max_present_fps"].value_or(60.0);
     speedhack_max = config["speedhack_max"].value_or(8.0);
     speedhack_min = config["speedhack_min"].value_or(1.0);
     enable_animated_textures = config["enable_animated_textures"].value_or(false);

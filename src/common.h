@@ -359,6 +359,9 @@ struct driver_stats
 };
 
 time_t qpc_get_time(time_t *dest);
+
+// Speedhack frame skipping: when true, draws are discarded and the frame is not presented.
+extern bool ffnx_frameskip_active;
 time_t qpc_diff_time(time_t *t1, time_t *t2, time_t *out);
 uint32_t get_version();
 struct game_mode *getmode();

@@ -143,6 +143,7 @@ extern std::string save_path;
 extern bool enable_devtools;
 extern long devtools_hotkey;
 extern double speedhack_step;
+extern double speedhack_max_present_fps;
 extern double speedhack_max;
 extern double speedhack_min;
 extern bool enable_animated_textures;

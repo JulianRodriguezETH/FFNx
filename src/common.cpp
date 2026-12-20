@@ -93,6 +93,7 @@
 
 bool proxyWndProc = false;
 static bool drawing_ffnx_logo = false;
+bool ffnx_frameskip_active = false;
 
 namespace GameWindowState
 {
@@ -1150,6 +1151,7 @@ void common_flip(struct game_obj *game_object)
     static uint32_t fps_counters[3] = {0, 0, 0};
     time_t last_seconds = last_frame.time;
     struct game_mode *mode = getmode_cached();
+    const bool skipping_frame = ffnx_frameskip_active;
 
     // Update RAM usage info
     GlobalMemoryStatusEx(&last_ram_state);
@@ -1161,7 +1163,7 @@ void common_flip(struct game_obj *game_object)
     // draw any z-sorted content now that we're done drawing everything else
     gl_draw_sorted_deferred();
 
-    newRenderer.drawOverlay();
+    if (!skipping_frame) newRenderer.drawOverlay();
 
     uint32_t row = 1;
 
@@ -1299,8 +1301,30 @@ void common_flip(struct game_obj *game_object)
     FramebufferPresentation presentation;
     if (!ff8 && !drawing_ffnx_logo)
         presentation = ff7::psx::get_framebuffer_presentation();
-    newRenderer.setFramebufferPresentation(presentation);
-    newRenderer.show();
+    if (!skipping_frame)
+    {
+        newRenderer.setFramebufferPresentation(presentation);
+        newRenderer.show();
+    }
+
+    // Speedhack frame skipping: present at most speedhack_max_present_fps frames per second.
+    {
+        static time_t last_present = 0, last_flip = 0;
+        time_t now;
+        qpc_get_time(&now);
+        const double cps = (double)VREF(game_object, countspersecond);
+        const double flip_dt = (last_flip && cps > 0) ? (now - last_flip) / cps : 0.0;
+        last_flip = now;
+        if (!skipping_frame) last_present = now;
+
+        bool next_skip = false;
+        if (speedhack_max_present_fps > 0.0 && gamehacks.getCurrentSpeedhack() > 1.0 && last_present && cps > 0 && !drawing_ffnx_logo)
+        {
+            const double since_present = (now - last_present) / cps;
+            next_skip = (since_present + flip_dt) < (1.0 / speedhack_max_present_fps);
+        }
+        ffnx_frameskip_active = next_skip;
+    }
 
     current_state.texture_filter = true;
     current_state.fb_texture = false;

@@ -52,6 +52,8 @@ extern uint32_t nodefer;
 // draw a fullscreen movie quad
 void gl_draw_movie_quad_common(uint32_t width, uint32_t height)
 {
+    if (ffnx_frameskip_active) return;
+
     struct game_obj *game_object = common_externals.get_game_object();
     uint32_t cur_game_width = game_width;
     if (!ff8)
@@ -432,6 +434,10 @@ void gl_draw_indexed_primitive(uint32_t primitivetype, uint32_t vertextype, stru
     if (!count)
         return;
 
+    // speedhack frame skipping: this frame will not be presented
+    if (ffnx_frameskip_active)
+        return;
+
     // scissor test is used to emulate D3D viewports
     if (clip)
         newRenderer.doScissorTest(true);
@@ -638,6 +644,8 @@ static void gl_use_external_mesh_textures(const Shape &shape)
 // Draws one character with its (possibly shared) gltf model
 void gl_draw_external_mesh(ExternalMeshInstance *character, struct light_data *lightdata)
 {
+    if (ffnx_frameskip_active) return;
+
     ExternalMesh *externalMesh = character->mesh.get();
     auto shapeCount = externalMesh->shapes.size();
     if (shapeCount == 0)

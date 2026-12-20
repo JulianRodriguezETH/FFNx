@@ -557,6 +557,13 @@ speedhack_step = 0.5
 speedhack_max = 8.0
 speedhack_min = 1.0
 
+# Maximum frames per second presented on screen while the speedhack is active.
+# The game logic still runs at the full accelerated rate, but frames beyond this
+# rate are not rendered. This keeps any multiplier smooth on slower CPUs.
+# 0 = render every frame (original behavior).
+#~~~~~~~~~~~~~~~~~~~~~~~~~~
+speedhack_max_present_fps = 60.0
+
 #[EXPERIMENTAL]
 # Enable support for animated textures.
 # WARNING: This flag MAY degrade the gameplay performance. Enable at your own risk.
