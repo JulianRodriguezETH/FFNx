@@ -52,7 +52,8 @@ extern uint32_t nodefer;
 // draw a fullscreen movie quad
 void gl_draw_movie_quad_common(uint32_t width, uint32_t height)
 {
-    if (ffnx_frameskip_active) return;
+    if (ffnx_frameskip_active)
+        return;
 
     struct game_obj *game_object = common_externals.get_game_object();
     uint32_t cur_game_width = game_width;
@@ -644,7 +645,8 @@ static void gl_use_external_mesh_textures(const Shape &shape)
 // Draws one character with its (possibly shared) gltf model
 void gl_draw_external_mesh(ExternalMeshInstance *character, struct light_data *lightdata)
 {
-    if (ffnx_frameskip_active) return;
+    if (ffnx_frameskip_active)
+        return;
 
     ExternalMesh *externalMesh = character->mesh.get();
     auto shapeCount = externalMesh->shapes.size();

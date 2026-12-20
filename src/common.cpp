@@ -1163,7 +1163,8 @@ void common_flip(struct game_obj *game_object)
     // draw any z-sorted content now that we're done drawing everything else
     gl_draw_sorted_deferred();
 
-    if (!skipping_frame) newRenderer.drawOverlay();
+    if (!skipping_frame)
+        newRenderer.drawOverlay();
 
     uint32_t row = 1;
 
@@ -1315,7 +1316,8 @@ void common_flip(struct game_obj *game_object)
         const double cps = (double)VREF(game_object, countspersecond);
         const double flip_dt = (last_flip && cps > 0) ? (now - last_flip) / cps : 0.0;
         last_flip = now;
-        if (!skipping_frame) last_present = now;
+        if (!skipping_frame)
+            last_present = now;
 
         bool next_skip = false;
         if (speedhack_max_present_fps > 0.0 && gamehacks.getCurrentSpeedhack() > 1.0 && last_present && cps > 0 && !drawing_ffnx_logo)
